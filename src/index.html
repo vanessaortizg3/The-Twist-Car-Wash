@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141613">
+  <meta name="description" content="The Twist Car Wash: cuidado automotriz y detailing con atención al detalle. Lavado, pulido, encerado y cuidado interior.">
+  <title>The Twist Car Wash — Detailing con intención</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171916;
+      --muted: #73766f;
+      --paper: #f5f5f0;
+      --white: #fff;
+      --accent: #c9ef5b;
+      --line: rgba(23, 25, 22, .13);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Manrope", sans-serif;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.17);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      color: rgba(255,255,255,.8);
+      font-size: 12px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 17px;
+      color: var(--ink) !important;
+      background: var(--accent);
+      border-radius: 3px;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: .03em;
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 690px;
+      height: min(820px, 92vh);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: var(--white);
+      background: #232722;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(13,15,13,.83) 0%, rgba(13,15,13,.53) 48%, rgba(13,15,13,.12) 100%),
+        linear-gradient(0deg, rgba(13,15,13,.28), transparent 40%),
+        url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2200&q=85") center 55% / cover;
+      transform: scale(1.02);
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 72px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 20px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 27px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-size: clamp(52px, 7.5vw, 94px);
+      font-weight: 600;
+      line-height: .99;
+      letter-spacing: -.075em;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy {
+      max-width: 460px;
+      margin-bottom: 32px;
+      color: rgba(255,255,255,.76);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 0 21px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #d7f77e; }
+    .button .arrow { font-size: 17px; line-height: 1; }
+    .hero-note {
+      position: absolute;
+      right: max(24px, calc((100vw - var(--content)) / 2));
+      bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,.75);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .hero-note::before { content: ""; width: 32px; height: 1px; background: var(--accent); }
+
+    .intro { padding: 112px 0 106px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12%; align-items: start; }
+    .section-label {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .intro h2, .section-heading h2 {
+      margin: 0;
+      font-size: clamp(36px, 4vw, 55px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -.065em;
+    }
+    .intro h2 em { color: #777c6d; font-style: normal; }
+    .intro-copy {
+      max-width: 445px;
+      margin: 23px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .services { padding: 93px 0 110px; background: #e9eae3; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+    .section-heading .section-label { margin-bottom: 15px; }
+    .section-heading > p {
+      max-width: 320px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { min-width: 0; }
+    .service-image {
+      position: relative;
+      height: 270px;
+      overflow: hidden;
+      background: #c9cbc2;
+    }
+    .service-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1);
+    }
+    .service-card:hover .service-image img { transform: scale(1.045); }
+    .service-number {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: var(--ink);
+      background: var(--accent);
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .service-info { padding: 20px 2px 0; }
+    .service-info h3 {
+      margin: 0 0 9px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+    }
+    .service-info p {
+      max-width: 310px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .approach { padding: 108px 0; color: var(--white); background: var(--ink); }
+    .approach-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 13%; align-items: center; }
+    .approach-visual { position: relative; min-height: 470px; }
+    .approach-visual img {
+      position: absolute;
+      inset: 0 12% 0 0;
+      width: 88%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .approach-visual::after {
+      content: "";
+      position: absolute;
+      inset: 18% 0 18% 78%;
+      border: 1px solid rgba(201,239,91,.55);
+      pointer-events: none;
+    }
+    .approach-copy .section-label { margin-bottom: 18px; color: var(--accent); }
+    .approach-copy h2 {
+      margin-bottom: 22px;
+      font-size: clamp(38px, 4.5vw, 58px);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -.07em;
+    }
+    .approach-copy > p {
+      max-width: 430px;
+      color: rgba(255,255,255,.62);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .principles { margin: 30px 0 0; padding: 0; list-style: none; }
+    .principles li {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.86);
+      font-size: 12px;
+    }
+    .principles li::before {
+      content: "↗";
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .closing { padding: 94px 0 100px; text-align: center; }
+    .closing .eyebrow { justify-content: center; }
+    .closing h2 {
+      max-width: 730px;
+      margin: 0 auto 20px;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -.07em;
+    }
+    .closing > p {
+      max-width: 460px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .closing .button { min-width: 180px; }
+
+    footer { color: rgba(255,255,255,.7); background: #111310; }
+    .footer-main {
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-main .brand { color: var(--white); }
+    .footer-note { margin: 0; font-size: 10px; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 10px;
+    }
+    .footer-bottom p { margin: 0; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .nav { height: 72px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: 71px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 18px 20px;
+        background: #171916;
+        border-bottom: 1px solid rgba(255,255,255,.16);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 14px 4px; }
+      .nav-links .nav-cta { margin-top: 8px; padding: 0 17px; }
+      .hero { min-height: 650px; height: 86vh; }
+      .hero::before {
+        background: linear-gradient(90deg, rgba(13,15,13,.78), rgba(13,15,13,.3)),
+          linear-gradient(0deg, rgba(13,15,13,.35), transparent 55%),
+          url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=80") 58% center / cover;
+      }
+      .hero-content { padding-top: 55px; }
+      .hero-note { right: 18px; bottom: 24px; font-size: 9px; }
+      .intro { padding: 75px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 24px; }
+      .intro h2 { max-width: 580px; }
+      .intro-copy { margin-top: 17px; }
+      .services { padding: 74px 0 80px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 17px; margin-bottom: 28px; }
+      .section-heading > p { max-width: 420px; }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+      .service-image { height: 230px; }
+      .approach { padding: 76px 0; }
+      .approach-grid { grid-template-columns: 1fr; gap: 42px; }
+      .approach-visual { min-height: 390px; }
+      .approach-visual img { right: 10%; width: 90%; }
+      .approach-visual::after { left: 80%; }
+      .closing { padding: 76px 0 82px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 31px; height: 31px; }
+      h1 { font-size: clamp(50px, 14vw, 68px); }
+      .hero-copy { max-width: 330px; font-size: 13px; }
+      .service-grid { grid-template-columns: 1fr; gap: 30px; }
+      .service-image { height: 250px; }
+      .approach-visual { min-height: 310px; }
+      .footer-main { align-items: flex-start; flex-direction: column; justify-content: center; padding: 24px 0; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="The Twist Car Wash, inicio">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>THE TWIST<br>CAR WASH</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
+          <path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#filosofia">Filosofía</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Nuestro cuidado</a>
+        <a class="nav-cta" href="#servicios">Explorar servicios <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content wrap">
+        <p class="eyebrow">Estética automotriz · Detailing</p>
+        <h1>Tu auto,<br><span>en su mejor</span><br>versión.</h1>
+        <p class="hero-copy">Cuidado automotriz pensado para cada detalle. Limpieza, brillo y protección con una mirada diferente.</p>
+        <a class="button" href="#servicios">Descubre lo que hacemos <span class="arrow" aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-note">El detalle hace la diferencia</div>
+    </section>
+
+    <section class="intro" id="filosofia">
+      <div class="wrap intro-grid">
+        <p class="section-label reveal">Una nueva forma de cuidar</p>
+        <div class="reveal">
+          <h2>Un buen lavado se nota.<br><em>Un gran detalle se siente.</em></h2>
+          <p class="intro-copy">En The Twist, cada vehículo recibe atención con intención. Nos enfocamos en los acabados, los materiales y esos pequeños detalles que hacen que volver a tu auto se sienta como estrenar.</p>
+          <a class="text-link" href="#proceso">Conoce nuestra filosofía <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-label">Cuidado a tu medida</p>
+            <h2>El detalle correcto<br>para cada auto.</h2>
+          </div>
+          <p>Desde una limpieza profunda hasta una renovación completa, cada servicio se enfoca en cuidar y realzar tu vehículo.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Detalle de un auto deportivo limpio y brillante" loading="lazy">
+              <span class="service-number">01</span>
+            </div>
+            <div class="service-info">
+              <h3>Lavado detallado</h3>
+              <p>Limpieza cuidadosa por dentro y por fuera, con atención en las superficies y acabados de tu auto.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Carrocería pulida con reflejos definidos" loading="lazy">
+              <span class="service-number">02</span>
+            </div>
+            <div class="service-info">
+              <h3>Pulido y protección</h3>
+              <p>Pulido y encerado para realzar el brillo, con opciones de protección para cuidar la pintura.</p>
+            </div>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-image">
+              <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="Interior automotriz con acabados cuidados" loading="lazy">
+              <span class="service-number">03</span>
+            </div>
+            <div class="service-info">
+              <h3>Cuidado interior</h3>
+              <p>Atención a tapicería, superficies y rincones para que el interior se sienta fresco y cuidado.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach" id="proceso">
+      <div class="wrap approach-grid">
+        <div class="approach-visual reveal">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=80" alt="Trabajo de limpieza detallada en un automóvil" loading="lazy">
+        </div>
+        <div class="approach-copy reveal">
+          <p class="section-label">Nuestra manera de trabajar</p>
+          <h2>Sin prisa.<br>Con intención.</h2>
+          <p>Creemos que el cuidado real está en cómo se hace cada paso. Por eso ponemos atención en el proceso, elegimos el tratamiento según las necesidades del auto y cuidamos cada acabado.</p>
+          <ul class="principles">
+            <li>Atención en cada superficie y material</li>
+            <li>Servicios pensados para las necesidades de tu auto</li>
+            <li>Acabados limpios, cuidados y sin atajos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contacto">
+      <div class="wrap reveal">
+        <p class="eyebrow">Tu próximo detalle empieza aquí</p>
+        <h2>Dale a tu auto<br>un nuevo comienzo.</h2>
+        <p>Explora las opciones de cuidado y encuentra el detalle ideal para tu vehículo.</p>
+        <a class="button" href="#servicios">Explorar servicios <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-main">
+      <a class="brand" href="#inicio" aria-label="The Twist Car Wash, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>THE TWIST<br>CAR WASH</span>
+      </a>
+      <p class="footer-note">Cuidado automotriz y detailing con intención.</p>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© <span id="year"></span> The Twist Car Wash</p>
+      <p>Hecho para quienes cuidan cada detalle.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    } else {
+      document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
